@@ -43,7 +43,7 @@ vec3 firmament(vec2 p) {
   float veil=smoothstep(-.59,.69,vapor*.98+haze*.72);
   vec3 dust=mix(cold,warm,clamp(sunSide*.98+c*.37-b*.29,0.,1.));
   vec3 sky=vec3(.0014,.0025,.0075);
-  sky+=dust*(.017+.49*veil*veil)*exp(-1.08*dot(q,q));
+  sky+=dust*(.017+.4*veil*veil)*exp(-1.08*dot(q,q));
   float glow=exp(-abs(d)*9.)*(.05+.24*sunSide)*(.21+.79*veil);
   float arc=.14*exp(-abs(d)*440.)*(.12+sunSide);
   sky+=dust*(glow+arc)*(.85-b*.34);
@@ -55,12 +55,12 @@ void main() {
   vec2 p=(uv*2.-1.)*view;
   vec3 src=texture(light,uv).rgb;
   vec3 shine=texture(nearGlow,uv).rgb*.72+texture(mist,uv).rgb*.57
-    +texture(glow,uv).rgb*.67+texture(horizon,uv).rgb*.89;
+    +texture(glow,uv).rgb*.67+texture(horizon,uv).rgb*.71;
   vec3 col=firmament(p)+src*1.64+shine*.82;
   col*=1.12-.32*dot(uv-.5,uv-.5)*4.;
   col=1.-exp(-col*1.24);
   col=pow(max(vec3(.0),col),vec3(.58));
   float grain=h(gl_FragCoord.xy+floor(time*13.));
-  col+=(grain-.5)*.026;
+  col+=(grain-.5)*.021;
   pixel=vec4(col,1.);
 }

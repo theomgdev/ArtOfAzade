@@ -1,13 +1,71 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yâd · Azade</title>
-<link rel="icon" href="data:,">
-<style>html,body{margin:0;background:#050811;color:white;overflow:hidden;}canvas{display:block;width:100vw;height:100dvh}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040710">
+  <meta name="description" content="Bir iz çiz. Bir yüzde, bir balinanın omzunda ve bir ağacın kalbinde yeniden doğsun. Yâd · An interactive work of light by Azade.">
+  <meta property="og:title" content="Yâd · Azade">
+  <meta property="og:description" content="An interactive work of light. Draw a line and let it travel between bodies.">
+  <meta property="og:image" content="https://cahitkarahan.com/ArtOfAzade/yad.jpg">
+  <title>Yâd · Azade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect fill='%23040710' width='36' height='36' rx='8'/%3E%3Cpath fill='%23ffdb97' d='M18 1Q19 17 32 18Q19 19 18 35Q17 19 4 18Q17 17 18 1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-<canvas></canvas>
-<script type="module" src="./src/main.js"></script>
-</body></html>
+  <main>
+    <canvas id="world" aria-label="Işıktan bir yüz, bir balina ve bir ağaç"></canvas>
+    <div id="loading" aria-hidden="true">Yâd</div>
+    <div class="ui">
+      <header>
+        <button id="title" data-key="about"><span>Yâd</span><small>Azade</small></button>
+        <div class="tools">
+          <button id="sound" data-key="unmute" aria-pressed="false">
+            <svg class="wave" viewBox="0 0 24 24"><path d="M2 10v4"/><path d="M7 6v12"/><path d="M12 3v18"/><path d="M17 8v8"/><path d="M22 10v4"/></svg>
+            <span data-copy="unmute"></span>
+          </button>
+          <button id="about" data-key="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M11 11h1v5M11 16h2M12 7.6v.4"/></svg></button>
+          <button id="full" data-key="full"><svg viewBox="0 0 24 24"><path d="M3 8V3H8M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button>
+        </div>
+      </header>
+      <footer>
+        <nav>
+          <button class="chapter" data-copy="breath"></button>
+          <button class="chapter" data-copy="deep"></button>
+          <button class="chapter" data-copy="root"></button>
+        </nav>
+        <div class="tools">
+          <button id="share" data-key="share">
+            <svg viewBox="0 0 24 24"><path d="M9.3 13.9a4.7 4.7 0 0 1 .6-5.9l4.1-4a4.5 4.5 0 0 1 6 6l-2.6 2.7M14.7 10.1a4.7 4.7 0 0 1-.6 5.9L10 20a4.5 4.5 0 0 1-6-6l2.6-2.7"/></svg>
+          </button>
+          <button id="photo" data-key="save">
+            <svg viewBox="0 0 24 24"><path d="M3.5 6.8H7l1.6-2.6h6.8L17 6.8h3.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.3v-10a1.5 1.5 0 0 1 1.5-1.5Z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button id="play" data-key="pause">
+            <svg viewBox="0 0 24 24"><path class="pause" d="M8 4v16M16 4v16"/><path class="play" d="M6 3.5v17L20 12Z"/></svg>
+          </button>
+        </div>
+      </footer>
+      <div id="guide">
+        <svg viewBox="0 0 58 21" aria-hidden="true"><path d="M1 15C12 17 27-1 21 4C14 10 9 23 24 14S43 9 52 9"/><path fill="currentColor" stroke="none" d="M52 2Q52 9 58 9Q52 9 52 16Q52 9 46 9Q52 9 52 2"/></svg>
+        <span data-copy="draw"></span>
+      </div>
+    </div>
+    <div id="notice" role="status"></div>
+  </main>
+  <dialog id="credits" aria-labelledby="name">
+    <button id="close" data-key="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h1 id="name">Yâd</h1>
+    <p class="poem" data-copy="poem"></p>
+    <p data-copy="story"></p>
+    <p data-copy="how"></p>
+    <p data-copy="privacy"></p>
+    <div class="choices">
+      <button id="erase" data-copy="erase" hidden></button>
+      <button id="language"></button>
+    </div>
+  </dialog>
+  <noscript>Yâd için JavaScript’i aç. · Enable JavaScript to view Yâd.</noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

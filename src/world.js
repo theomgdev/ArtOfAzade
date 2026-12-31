@@ -6,7 +6,8 @@ import night from './night.frag?raw'
 import { face } from './forms/face.js'
 import { whale, whaleMotion } from './forms/whale.js'
 import { tree, treeMotion } from './forms/tree.js'
-import { pack, randomStream, clamp, ease } from './math.js'
+import { samples } from './trace.js'
+import { pack, randomStream, ease } from './math.js'
 
 function program(gl, vert, frag){
   const id=gl.createProgram()
@@ -60,6 +61,12 @@ export function world(canvas, count){
   const forms=[face,whale,tree].map((make,i)=>buffer(pack(make(count,randomStream(5758+972*i)))))
   const rnd=randomStream(97)
   const stars=buffer(Float32Array.from({length:6*3000},()=>rnd()*2-1))
+  const trace=gl.createTexture()
+  gl.activeTexture(gl.TEXTURE5)
+  gl.bindTexture(gl.TEXTURE_2D,trace)
+  gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,samples,1)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)
   const targets=[]
   let width,height
   function resize(w,h){
@@ -104,6 +111,9 @@ export function world(canvas, count){
     const viewHeight=Math.max(1.06,minWidth/aspect)
     const params={...frame,view:[viewHeight*aspect,viewHeight], weights,
       resolution:[width,height],dpi:height/(viewHeight*902), density:246000/count}
+    sample(5,trace)
+    if(frame.ink) gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,samples,1,gl.RGBA,gl.FLOAT,frame.ink)
+    params.stroke=5
     target(targets[0])
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.ONE,gl.ONE)
@@ -117,12 +127,16 @@ export function world(canvas, count){
     bind(forms[first],0)
     bind(forms[last],2)
     gl.drawArrays(gl.POINTS,0,count)
+    if(frame.hasInk){
+      light({...params,layer:2})
+      gl.drawArrays(gl.POINTS,0,3600)
+    }
     gl.disable(gl.BLEND)
     for(let i=1;i<targets.length;i++){
       const prev=targets[i-1]
       target(targets[i])
       sample(0,prev.tex)
-      down({source:0,stepSize:[.58/prev.w,.58/prev.h]})
+      down({source:0,stepSize:[1.12/prev.w,1.12/prev.h]})
       gl.drawArrays(gl.TRIANGLES,0,3)
     }
     target()
