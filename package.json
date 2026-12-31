@@ -7,7 +7,8 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "check:browser": "node tools/visit.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^6.0.2",

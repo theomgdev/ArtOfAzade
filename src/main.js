@@ -79,7 +79,7 @@ function receive(){
   incoming=decode(location.hash.slice(1))
   line=incoming || decode(stored('ink'))
   ink=paint(line,null,innerWidth/innerHeight)
-  age=incoming&&!reduced?-.8:10
+  age=incoming && !paused ? -.8 : 10
   if(incoming) tell('receive',3500)
   captions()
   invalid=true
@@ -102,7 +102,7 @@ function frame(now){
     strength*=Math.exp(-dt*(down===null?2.35:.18))
     age+=dt
     ripple+=dt
-    for(let i=0;i<2;i++) drift[i]+=(cursor[i]-drift[i])*(1-Math.exp(-dt*2.9))
+    for(let i=0;i<2;i++) drift[i]+=(cursor[i]*ease(strength*10)-drift[i])*(1-Math.exp(-dt*2.9))
   }else if(!invalid) return
   const s=score(seconds)
   const stamp=drawing?0:ease((age-.76)/1.74)
@@ -177,12 +177,13 @@ function download(blob,name){
 function still(){
   if(!lastFrame) return
   const {width,height}=canvas
+  const chapterNumber=lastFrame.first+1
   const k=Math.min(3840/Math.max(width,height),Math.sqrt(8400000/width/height))
   try{
     stage.resize(Math.round(k*width),Math.round(k*height))
     stage.render(lastFrame)
     canvas.toBlob(blob=>{
-      download(blob,'Yad-'+(lastFrame.first+1)+'-'+Date.now()+'.png')
+      download(blob,'Yad-'+chapterNumber+'-'+Date.now()+'.png')
       if(blob) tell('saved')
     },'image/png')
   }finally{

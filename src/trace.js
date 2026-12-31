@@ -34,7 +34,17 @@ export function encode(path) {
   return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_')
 }
 
+// A first gift. It takes exactly the same path through the work as a drawing.
+export function heart() {
+  const path=Array.from({length:161},(_,i)=>{
+    const t=i*Math.PI/80, {sin,cos}=Math
+    return [16*sin(t)**3,13*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t)]
+  })
+  return normalize(resample(path))
+}
+
 export function decode(text) {
+  if(text==='kalp') return heart()
   if(!text || text.length!==samples*8/3 || /[^A-Za-z0-9_-]/.test(text)) return null
   const raw=atob(text.replaceAll('-','+').replaceAll('_','/'))
   const n=i=>raw.charCodeAt(i)/127.5-1
