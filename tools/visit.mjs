@@ -6,9 +6,12 @@ const root=process.argv[2] || pathToFileURL('dist/index.html').href
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'chrome'})
 const errors=[]
 async function open(url, options={}){
-  const page=await browser.newPage({locale:'tr-TR',permissions:['clipboard-write','clipboard-read'], ...options})
+  const page=await browser.newPage({locale:'tr-TR',...options})
   page.on('pageerror',error=>errors.push(error.message))
   page.on('console',m=>{if(m.type()==='error') errors.push(m.text().slice(0,180))})
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{
+    async writeText(value){this.value=value},async readText(){return this.value}
+  }}))
   await page.goto(url)
   await page.waitForSelector('body.ready',{timeout:12000})
   return page
@@ -30,6 +33,9 @@ try{
   assert.equal(fragment.length,385)
   const saved=await page.evaluate(()=>localStorage.getItem('yad.ink'))
   assert.equal(fragment.slice(1),saved)
+  const destination=new URL(await page.getAttribute('#dream','href'),page.url())
+  assert.equal(destination.hash,fragment)
+  assert.ok(destination.pathname.endsWith('/dus/'))
   await page.goto(root+'#kalp')
   await page.click('#about')
   assert.equal(await page.textContent('#erase'),'Gelen izi kapat')

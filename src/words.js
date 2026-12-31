@@ -1,4 +1,5 @@
 export const tr = {
+  dream:'İkinci eser · Düş ↗', carry:'İzimi Düş’e taşı ↗',
   about:'Yâd hakkında', full:'Tam ekran', exit:'Tam ekrandan çık', close:'Kapat',
   breath:'Nefes', deep:'Derin', root:'Kök', draw:'Ekrana bir iz çiz', save:'Bu ânı kaydet',
   unmute:'Sesi aç', mute:'Sesi kapat', pause:'Duraklat', play:'Sürdür',
@@ -14,6 +15,7 @@ export const tr = {
   back:'Gelen izi kapat', choose:'Bölümler'
 }
 export const en = {
+  dream:'Second work · Düş ↗', carry:'Take my line into Düş ↗',
   about:'About Yâd', full:'Full screen', exit:'Exit full screen', close:'Close',
   breath:'Breath', deep:'Depth', root:'Root', draw:'Draw a line of light', save:'Save this moment',
   unmute:'Play sound', mute:'Mute', pause:'Pause', play:'Resume',

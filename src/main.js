@@ -41,6 +41,8 @@ function wake(ms=5200) {
 function captions(){
   words=lang==='tr'?tr:en
   document.documentElement.lang=lang
+  $('#dream').href=(local?'https://cahitkarahan.com/ArtOfAzade/dus/':'./dus/')+(line?'#'+encode(line):'')
+  $('#dream').dataset.copy=line?'carry':'dream'
   $('#language').textContent=lang==='tr'?'English':'Türkçe'
   $('#sound').dataset.key=$('#sound span').dataset.copy=sound?'mute':'unmute'
   $('#sound').setAttribute('aria-pressed',String(sound))
