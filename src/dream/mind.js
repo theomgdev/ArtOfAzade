@@ -138,5 +138,23 @@ export function study(line) {
     return out
   }
 
-  return { step, read, budget, get steps(){return steps}, get error(){return error} }
+  // Prefix sums give an exact view of what each neuron contributes. The
+  // first two channels are the drawing with just the first j+1 neurons.
+  function layers(){
+    const out=new Float32Array(width*samples*4)
+    for(let i=0;i<samples;i++){
+      let u=bx,v=by
+      for(let j=0,k=i;j<width;j++,k+=samples){
+        u+=waves[k]*a[j]
+        v+=waves[k]*b[j]
+        out[4*k]=u
+        out[4*k+1]=v
+        out[4*k+2]=waves[k]
+        out[4*k+3]=Math.hypot(a[j],b[j])
+      }
+    }
+    return out
+  }
+
+  return { step, read, layers, width, budget, get steps(){return steps}, get error(){return error} }
 }
