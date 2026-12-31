@@ -93,7 +93,7 @@ void main(){
   vec2 q=(plane-centre)/mix(.153,.096,lower);
   float r=length(q);
   float ring=bell((r-1.)/.045)+.33*bell((r-1.14)/.022);
-  vec4 filigree=texture(seal,.5+.5*q);
+  vec4 filigree=texture(seal,.5+.5*q*vec2(side,1.));
   c*=.07+.93*smoothstep(.71,1.18,r);
   c+=albedo*.173*bell((r-.84)/.2);
   c+=mix(gold,albedo,.48)*ring*lumen;

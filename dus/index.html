@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040710">
+  <meta name="description" content="Bir çizgiden doğan bir gece kelebeği. Düş · An interactive work of light by Azade.">
+  <meta property="og:title" content="Düş · Azade">
+  <meta property="og:description" content="Draw a line. A neural network will learn it and grow a moth with wings of living silk.">
+  <meta property="og:image" content="https://cahitkarahan.com/ArtOfAzade/dus.jpg">
+  <title>Düş · Azade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect fill='%23040710' width='36' height='36' rx='8'/%3E%3Cpath fill='%23ffdb97' d='M18 1Q19 17 32 18Q19 19 18 35Q17 19 4 18Q17 17 18 1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./dream.css">
+</head>
+<body>
+  <main>
+    <canvas id="world" aria-label="İki sinir ağının biçimlendirdiği gece kelebeği"></canvas>
+    <div id="loading" aria-hidden="true">Düş</div>
+    <div class="ui">
+      <header>
+        <button id="title" data-key="about"><span>Düş</span><small>Azade</small></button>
+        <div class="tools">
+          <button id="sound" data-key="unmute" aria-pressed="false">
+            <svg class="wave" viewBox="0 0 24 24"><path d="M2 10v4"/><path d="M7 6v12"/><path d="M12 3v18"/><path d="M17 8v8"/><path d="M22 10v4"/></svg>
+            <span data-copy="unmute"></span>
+          </button>
+          <button id="about" data-key="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M11 11h1v5M11 16h2M12 7.6v.4"/></svg></button>
+          <button id="full" data-key="full"><svg viewBox="0 0 24 24"><path d="M3 8V3H8M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button>
+        </div>
+      </header>
+      <footer>
+        <nav>
+          <button id="inside" data-key="inside" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M1.8 12Q12-2 22.2 12Q12 26 1.8 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+            <span data-copy="inside"></span>
+          </button>
+          <button id="replay" data-key="replay">
+            <svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.2 6M3 4v6h6"/></svg>
+          </button>
+          <button id="undo" data-key="undo" hidden>
+            <svg viewBox="0 0 24 24"><path d="M4 11 10 5M4 11l6 6M4 11h9a8 8 0 0 1 8 8"/></svg>
+          </button>
+        </nav>
+        <div class="tools">
+          <button id="share" data-key="share">
+            <svg viewBox="0 0 24 24"><path d="M9.3 13.9a4.7 4.7 0 0 1 .6-5.9l4.1-4a4.5 4.5 0 0 1 6 6l-2.6 2.7M14.7 10.1a4.7 4.7 0 0 1-.6 5.9L10 20a4.5 4.5 0 0 1-6-6l2.6-2.7"/></svg>
+          </button>
+          <button id="photo" data-key="save">
+            <svg viewBox="0 0 24 24"><path d="M3.5 6.8H7l1.6-2.6h6.8L17 6.8h3.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.3v-10a1.5 1.5 0 0 1 1.5-1.5Z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button id="play" data-key="pause">
+            <svg viewBox="0 0 24 24"><path class="pause" d="M8 4v16M16 4v16"/><path class="play" d="M6 3.5v17L20 12Z"/></svg>
+          </button>
+        </div>
+      </footer>
+      <div id="guide">
+        <svg viewBox="0 0 58 21" aria-hidden="true"><path d="M1 15C12 17 27-1 21 4C14 10 9 23 24 14S43 9 52 9"/><path fill="currentColor" stroke="none" d="M52 2Q52 9 58 9Q52 9 52 16Q52 9 46 9Q52 9 52 2"/></svg>
+        <span data-copy="draw"></span>
+      </div>
+    </div>
+    <div id="listening" hidden>
+      <label for="neurons"><output id="reading">1 / 51</output><span data-copy="neurons"></span></label>
+      <input id="neurons" type="range" min="1" max="51" value="3" step="1">
+      <div data-copy="strand"></div>
+    </div>
+    <div id="notice" role="status"></div>
+  </main>
+  <dialog id="credits" aria-labelledby="name">
+    <button id="close" data-key="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h1 id="name">Düş</h1>
+    <p class="poem" data-copy="poem"></p>
+    <p data-copy="story"></p>
+    <p data-copy="how"></p>
+    <p data-copy="privacy"></p>
+    <a id="first" data-copy="yad" href="../"></a>
+    <div class="choices">
+      <button id="erase" data-copy="erase" hidden></button>
+      <button id="language"></button>
+    </div>
+  </dialog>
+  <noscript>Düş için JavaScript’i aç. · Enable JavaScript to view Düş.</noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

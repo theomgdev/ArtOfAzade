@@ -1,6 +1,6 @@
 #version 300 es
 precision highp float;
-uniform vec2 view, drift, point;
+uniform vec2 view, drift, anchor;
 uniform float dpi, light, perch, awake, turn;
 uniform int layer;
 out vec3 pigment;
@@ -28,6 +28,24 @@ void main(){
     sz=(2.6+2.*a+4.7*glint+19.*pow(z,36.))*dpi;
     pigment=mix(ice,gold,smoothstep(.19,.74,a))*(.057+.038*a+.39*glint)*lit;
     depth=.68;
+  }else if(layer==2){
+    // When the moth lands, the two hands shed their lines into the air.
+    // Each impression drifts continuously from recollection into variation.
+    float pass=floor(b*5.);
+    float age=fract(.2*pass+.081*time);
+    vec4 line=recall(c);
+    float glow=sin(PI*age);
+    vec2 p=mix(line.xy,line.zw,.55*age);
+    float haze=.0025+.095*a*a*a+.024*age*age;
+    float phase=5.*c+time*.51;
+    p+=haze*vec2(cos(84.*d+phase),sin(84.*d+phase));
+    p=spin(side*(.16+.27*sin(.47*time))*age)*p;
+    p.x+=side*(.31+.11*age);
+    pos=anchor+p*(.24+age*1.09)/view;
+    float spark=.36+.64*pow(.5+.5*cos(time*2.-c*6.283-pass),4.);
+    sz=dpi*(2.8+1.95*a+4.6*glint);
+    pigment=mix(vec3(.2,.76,1.),gold,step(0.,side))*(2.8+3.4*glint)*glow*spark*
+      (.23+.77*lit)*perch*perch*(1.-a*.75);
   }else{
     // The scales escape along an older phase of the wing beat.
     float age=fract(d+time*(.096+.067*a));

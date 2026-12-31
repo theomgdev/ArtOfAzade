@@ -32,10 +32,12 @@ export function pose(frame,view) {
   const roll=(.043*sin(t*.39)-drift[0]*.048)*air+.08*perch-.25*flight*sin(t*3.)
   const pitch=-.11+.12*sin(t*.56)+.25*drift[1]-.22*perch
   const yaw=.22*sin(t*.47)+drift[0]*.36+turn+.38*flight
-  const anchor=[x,y]
+  // A moving close-up can follow an eye spot in the film.
+  const {zoom=1,focus=[0,0]}=frame
+  const anchor=[x-(zoom-1)*focus[0]/view[0],y-(zoom-1)*focus[1]/view[1]]
   const spread=clamp(.5+.5*cos(t*.94))
   const flutter=(frame.flutter??0)*(.5+.5*cos(t*18.))
   const flap=flutter*.73+.135+.24*spread+.061*sin(2.45*t)+.27*perch*(1+sin(t*2.9))+
     (.26+.2*flight)*flight*(1+sin(27*t))+.92*(1-open)
-  return {matrix:matrix(view,x,y,size,roll,pitch,yaw),anchor,size,flap,yaw}
+  return {matrix:matrix(view,...anchor,size*zoom,roll,pitch,yaw),anchor,size:size*zoom,flap,yaw}
 }

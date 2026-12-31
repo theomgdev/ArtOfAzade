@@ -2,10 +2,8 @@ import { study } from './mind.js'
 import { samples, normalize, resample } from '../trace.js'
 
 export function seed(){
-  return normalize(resample(Array.from({length:353},(_,i)=>{
-    const t=i*Math.PI/176
-    return [Math.sin(t*2+.38)*Math.sin(t),Math.cos(t+1.54)*Math.sin(t*3+.51)]
-  })))
+  return normalize(resample(Array.from({length:200},(_,i)=>
+    [Math.sin(i*.08)*i,Math.cos(i*.08)*i])))
 }
 
 export function pair(a,b){
@@ -67,7 +65,7 @@ export function born(line,step=Infinity){
 export function fabric(mind) {
   const learned=mind.read(), echo=mind.read(.72)
   const code=measure(learned)
-  const hue=.5+.45*Math.tanh(-.65*code[0]+.53*code[1]+.83*code[2]-.59*code[4]+.44*code[7])
+  const hue=.5+.45*Math.tanh(-.65*code[0]+.53*code[1]+1.29*code[2]+.423-.59*code[4]+.44*code[7])
   const props={shape:code.subarray(0,4),traits:code.subarray(4),hue}
   return {props,memory:pair(learned,echo),seal:inlay(learned,echo)}
 }

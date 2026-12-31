@@ -9,6 +9,7 @@ import fabric from './silk.frag?raw'
 import membrane from './wing.glsl?raw'
 import pollen from './pollen.vert?raw'
 import mote from './pollen.frag?raw'
+import anatomy from './inside.vert?raw'
 import thread from './thread.vert?raw'
 import { makeBody } from './body.js'
 import { view,pose } from './pose.js'
@@ -55,6 +56,7 @@ export function world(canvas,small=false) {
   const shine=program(gl,screen,blur)
   const feather=program(gl,wing.replace('// MEMBRANE',membrane),fabric)
   const dust=program(gl,pollen.replace('// MEMBRANE',membrane),mote)
+  const signals=program(gl,anatomy,mote)
   const pen=program(gl,thread,mote)
   const membraneMesh=mesh(gl,!small)
   const body=makeBody(gl)
@@ -105,7 +107,13 @@ export function world(canvas,small=false) {
     sample(0,s.silk)
     gl.texStorage2D(gl.TEXTURE_2D,1,hdr?gl.RGBA16F:gl.RGBA8,size,size)
   }
-  const path=texture(false)
+  const path=texture(false), nerves=texture(false)
+  let neurons=0
+  function setLayers(sums,n) {
+    neurons=n
+    sample(0,nerves)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,samples,n,0,gl.RGBA,gl.FLOAT,sums)
+  }
   function pathTexture(tex,points){
     sample(0,tex)
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,samples,1,0,gl.RGBA,gl.FLOAT,points)
@@ -143,6 +151,7 @@ export function world(canvas,small=false) {
   }
   function render(frame){
     const v=view(width,height)
+    const insight=frame.insight??(frame.count?1:0)
     const state=pose(frame,v)
     const params={...frame,...state,view:v,dpi:height/(v[1]*1000),hue:(sides[0].props.hue+sides[1].props.hue)*.5}
     target(surfaces[0])
@@ -152,7 +161,7 @@ export function world(canvas,small=false) {
     gl.disable(gl.BLEND)
     gl.disable(gl.DEPTH_TEST)
     gl.clear(gl.DEPTH_BUFFER_BIT)
-    for(const s of sides) weave(s,frame)
+    if(insight<1 && frame.light>.0001) for(const s of sides) weave(s,frame)
     target(surfaces[0])
     moon(params)
     gl.drawArrays(gl.TRIANGLES,0,3)
@@ -160,7 +169,12 @@ export function world(canvas,small=false) {
     gl.blendFunc(gl.ONE,gl.ONE)
     dust({...wingUniforms(sides[0],params),layer:0})
     gl.drawArrays(gl.POINTS,0,small?950:2100)
-    if(frame.light>.0001){
+    params.light*=1-insight
+    if(params.light>.0001){
+      if(frame.perch>.001) for(const s of sides){
+        dust({...wingUniforms(s,params),layer:2})
+        gl.drawArrays(gl.POINTS,0,12600)
+      }
       gl.disable(gl.BLEND)
       gl.enable(gl.DEPTH_TEST)
       gl.depthFunc(gl.LEQUAL)
@@ -184,6 +198,11 @@ export function world(canvas,small=false) {
       }
     }
     gl.disable(gl.DEPTH_TEST)
+    if(insight>0){
+      sample(0,nerves)
+      signals({...params,insight,nerves:0})
+      gl.drawArrays(gl.POINTS,0,1200*neurons)
+    }
     if(frame.trail){
       const {points,...props}=frame.trail
       pathTexture(path,points)
@@ -203,5 +222,5 @@ export function world(canvas,small=false) {
     post({time:frame.time,field:0,soft:1,haze:2,mist:3,farLight:4})
     gl.drawArrays(gl.TRIANGLES,0,3)
   }
-  return {render,resize,setWing}
+  return {render,resize,setWing,setLayers}
 }
